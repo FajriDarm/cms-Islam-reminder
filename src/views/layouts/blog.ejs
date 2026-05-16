@@ -2,7 +2,7 @@
 <html lang="id" class="h-full">
   <head>
     <% const pageMeta = typeof meta !== "undefined" && meta ? meta : {}; %>
-    <% const siteTitle = typeof appName !== "undefined" ? appName : "CMS Blog"; %>
+    <% const siteTitle = "islamireminder"; %>
     <% const year = typeof currentYear !== "undefined" ? currentYear : new Date().getFullYear(); %>
     <% const pageTitle = typeof title !== "undefined" ? title : ""; %>
     <meta charset="utf-8" />
@@ -13,7 +13,7 @@
       document.documentElement.style.colorScheme = "light";
     </script>
     <link rel="stylesheet" href="/css/app.css" />
-    <meta name="description" content="<%= pageMeta.description || 'CMS Blog modern' %>" />
+    <meta name="description" content="<%= pageMeta.description || 'Self Reminder Islami Modern' %>" />
     <% if (pageMeta.robots) { %>
       <meta name="robots" content="<%= pageMeta.robots %>" />
     <% } %>
@@ -27,11 +27,11 @@
       <meta property="og:url" content="<%= pageMeta.canonical %>" />
     <% } %>
     <meta property="og:title" content="<%= pageMeta.title || pageTitle || siteTitle %>" />
-    <meta property="og:description" content="<%= pageMeta.description || 'CMS Blog modern' %>" />
+    <meta property="og:description" content="<%= pageMeta.description || 'Self Reminder Islami Modern' %>" />
     <meta property="og:type" content="<%= pageMeta.type || 'website' %>" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="<%= pageMeta.title || pageTitle || siteTitle %>" />
-    <meta name="twitter:description" content="<%= pageMeta.description || 'CMS Blog modern' %>" />
+    <meta name="twitter:description" content="<%= pageMeta.description || 'Self Reminder Islami Modern' %>" />
     <% if (pageMeta.image) { %>
       <meta name="twitter:image" content="<%= pageMeta.image %>" />
     <% } %>
@@ -82,7 +82,7 @@
           <form action="/search" method="get" class="w-full lg:ml-auto lg:max-w-xl">
             <div class="blog-search-card">
               <label class="relative block">
-                <span class="sr-only">Search articles</span>
+                <span class="sr-only">Cari artikel islami</span>
                 <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-400 transition-colors duration-200">
                   <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 20 20" fill="none">
                     <path d="M8.5 14a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11Z" stroke="currentColor" stroke-width="1.8" />
@@ -91,7 +91,7 @@
                 </span>
                 <input
                   name="q"
-                  placeholder="Cari artikel..."
+                  placeholder="Cari artikel, nasihat, atau topik hijrah..."
                   class="blog-search-input wp-input w-full border-[color:var(--wp-border)] bg-[color:var(--wp-surface)]/85 pl-11 text-sm shadow-none transition-colors duration-200"
                 />
               </label>
@@ -113,22 +113,22 @@
             <span><%= siteTitle %></span>
           </div>
           <p class="max-w-xl text-sm leading-7 text-slate-500 dark:text-slate-400">
-            Blog modern untuk artikel, komentar, dan workflow editorial yang lebih rapi.
+            Ruang baca tenang untuk reminder ibadah, motivasi hijrah, produktivitas muslim, dan penguat hati.
           </p>
           <p class="text-xs uppercase tracking-[0.3em] text-slate-400">Clean modern minimal blog style</p>
         </div>
 
         <div class="grid gap-6 sm:grid-cols-2">
           <div>
-            <h2 class="text-sm font-semibold uppercase tracking-[0.32em] text-slate-500 dark:text-slate-400">Navigation</h2>
+            <h2 class="text-sm font-semibold uppercase tracking-[0.32em] text-slate-500 dark:text-slate-400">Jelajah</h2>
             <ul class="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-              <li><a class="transition-colors hover:text-brand-600" href="/">Home</a></li>
-              <li><a class="transition-colors hover:text-brand-600" href="/search">Search</a></li>
-              <li><a class="transition-colors hover:text-brand-600" href="/admin/login">Admin</a></li>
+              <li><a class="transition-colors hover:text-brand-600" href="/">Beranda</a></li>
+              <li><a class="transition-colors hover:text-brand-600" href="/search">Cari Artikel</a></li>
+              <li><a class="transition-colors hover:text-brand-600" href="/admin/login">Masuk Admin</a></li>
             </ul>
           </div>
           <div>
-            <h2 class="text-sm font-semibold uppercase tracking-[0.32em] text-slate-500 dark:text-slate-400">Contact</h2>
+            <h2 class="text-sm font-semibold uppercase tracking-[0.32em] text-slate-500 dark:text-slate-400">Pengingat</h2>
             <p class="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
               Kontak dapat ditambahkan lewat halaman admin atau email resmi bila tersedia.
             </p>
@@ -139,7 +139,7 @@
       <div class="border-t border-[color:var(--wp-border)]">
         <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-sm text-slate-500 dark:text-slate-400 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div>Copyright <%= year %> <%= siteTitle %>.</div>
-          <div>Built with Node.js, Express, Prisma, and Tailwind.</div>
+          <div>Dirancang untuk membaca dengan tenang dan penuh makna.</div>
         </div>
       </div>
     </footer>

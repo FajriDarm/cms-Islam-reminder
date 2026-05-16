@@ -1,566 +1,345 @@
-<!DOCTYPE html>
-<html lang="id">
+<% const postList = Array.isArray(posts) ? posts : []; %>
+<% const featuredPost = postList[0] || null; %>
+<% const secondaryPosts = postList.slice(1, 7); %>
+<% const morePosts = postList.slice(7, 13); %>
+<% const trendingPosts = [...postList]
+  .sort((a, b) => (Number(b.viewCount || 0) + Number(b.commentCount || 0)) - (Number(a.viewCount || 0) + Number(a.commentCount || 0)))
+  .slice(0, 5); %>
+<% const categoryList = Array.isArray(categories) ? categories : []; %>
+<% const tagList = Array.isArray(tags) ? tags : []; %>
+<% const dailyQuotes = [
+  "Sesungguhnya, dengan mengingat Allah hati menjadi tenang.",
+  "Perubahan besar sering dimulai dari satu amal kecil yang konsisten.",
+  "Hijrah yang lembut adalah pulang perlahan ke arah yang benar."
+]; %>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Modern CMS Blog · Platform Konten Profesional</title>
-  <!-- Google Fonts: Inter -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
-    rel="stylesheet">
-  <!-- Font Awesome 6 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<section class="space-y-8">
+  <div class="blog-section-shell overflow-hidden">
+    <div class="grid gap-0 lg:grid-cols-[1.08fr_0.92fr]">
+      <div class="p-6 sm:p-8 lg:p-10">
+        <span class="blog-kicker"><i class="fas fa-moon"></i> Self Reminder Islami</span>
+        <h1 class="mt-4 max-w-3xl blog-section-title text-slate-950 dark:text-white">
+          Ruang baca untuk hati yang ingin tenang, produktif, dan kembali ingat Allah.
+        </h1>
+        <p class="mt-4 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
+          Artikel islami modern tentang self improvement, reminder ibadah, motivasi hijrah, mental health, produktivitas muslim, dan kata-kata yang menenangkan hati.
+        </p>
 
-    body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: #f5f9fe;
-      color: #1a2c3e;
-      line-height: 1.5;
-    }
 
-    /* container utama */
-    .home-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem;
-    }
-
-    /* ========== HERO SECTION PREMIUM ========== */
-    .hero-premium {
-      background: linear-gradient(135deg, #0a2b3e 0%, #135e7a 50%, #1a7a8c 100%);
-      border-radius: 2rem;
-      padding: 2.5rem 2.8rem;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-premium::before {
-      content: "";
-      position: absolute;
-      top: -30%;
-      right: -10%;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(255, 255, 245, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .hero-premium::after {
-      content: "";
-      position: absolute;
-      bottom: -20%;
-      left: -5%;
-      width: 250px;
-      height: 250px;
-      background: radial-gradient(circle, rgba(100, 200, 220, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(4px);
-      padding: 0.35rem 1.2rem;
-      border-radius: 40px;
-      color: rgba(255, 255, 250, 0.95);
-      width: fit-content;
-    }
-
-    .hero-title {
-      font-size: 2.8rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-top: 1.5rem;
-      max-width: 85%;
-      background: linear-gradient(135deg, #ffffff, #e0f2fe);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .hero-desc {
-      margin-top: 1rem;
-      font-size: 1rem;
-      color: rgba(255, 255, 245, 0.85);
-      max-width: 70%;
-    }
-
-    .tech-stack {
-      margin-top: 1.2rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-    }
-
-    .tech-badge {
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 100px;
-      padding: 0.3rem 0.9rem;
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.2px;
-      color: rgba(255, 255, 245, 0.9);
-      border: 0.5px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 1.8rem;
-    }
-
-    .btn-primary-glass {
-      background: white;
-      border: none;
-      padding: 0.7rem 1.6rem;
-      border-radius: 2rem;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #0a2b3e;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.25s;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    .btn-primary-glass:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.2);
-      background: #f8faff;
-    }
-
-    .btn-outline-light {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.7rem 1.6rem;
-      border-radius: 2rem;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: white;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: all 0.25s;
-      backdrop-filter: blur(4px);
-    }
-
-    .btn-outline-light:hover {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: rgba(255, 255, 255, 0.5);
-      transform: translateY(-2px);
-    }
-
-    .hero-footnote {
-      margin-top: 1.5rem;
-      font-size: 0.8rem;
-      color: rgba(255, 255, 240, 0.7);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* ========== GRID LAYOUT MODERN ========== */
-    .modern-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 0.85fr;
-      gap: 2rem;
-    }
-
-    /* ========== POST CARD MODERN ========== */
-    .posts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .post-card-modern {
-      background: white;
-      border-radius: 1.5rem;
-      overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
-      border: 1px solid #eef2f8;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .post-card-modern:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.12);
-      border-color: #dfe8f0;
-    }
-
-    .card-image {
-      aspect-ratio: 16/9;
-      background: #eef2f8;
-      overflow: hidden;
-    }
-
-    .card-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-
-    .post-card-modern:hover .card-image img {
-      transform: scale(1.03);
-    }
-
-    .card-content {
-      padding: 1.4rem 1.6rem 1.6rem 1.6rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .post-status {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: #1b6b8f;
-      display: inline-block;
-    }
-
-    .post-title-card {
-      font-size: 1.25rem;
-      font-weight: 700;
-      line-height: 1.35;
-      margin-top: 0.5rem;
-    }
-
-    .post-title-card a {
-      text-decoration: none;
-      color: #1f3a5f;
-      transition: color 0.2s;
-    }
-
-    .post-title-card a:hover {
-      color: #1b6b8f;
-    }
-
-    .post-excerpt {
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: #556b82;
-      margin-top: 0.7rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .post-meta {
-      margin-top: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: #8196ae;
-      border-top: 1px solid #eff3f8;
-      padding-top: 1rem;
-    }
-
-    /* ========== SIDEBAR MODERN ========== */
-    .sidebar-card {
-      background: white;
-      border-radius: 1.5rem;
-      padding: 1.5rem;
-      border: 1px solid #eef2f8;
-      margin-bottom: 1.75rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-      transition: transform 0.2s;
-    }
-
-    .sidebar-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-      color: #1f3a5f;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid #e6f0f9;
-    }
-
-    .tag-group,
-    .category-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .pill-link {
-      background: #f0f4fa;
-      padding: 0.4rem 1rem;
-      border-radius: 2rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-decoration: none;
-      color: #2c5a7a;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .pill-link:hover {
-      background: #e3edf6;
-      color: #0f4a6e;
-      transform: translateY(-1px);
-    }
-
-    /* pagination modern */
-    .pagination-modern {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 0.6rem;
-      margin-top: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .pagination-modern a,
-    .pagination-modern span {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 2.5rem;
-      height: 2.5rem;
-      padding: 0 0.8rem;
-      border-radius: 2rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      text-decoration: none;
-      background: white;
-      color: #2c5a7a;
-      border: 1px solid #e2edf2;
-      transition: all 0.2s;
-    }
-
-    .pagination-modern a:hover {
-      background: #eef3fc;
-      border-color: #bdd4e4;
-    }
-
-    .pagination-modern .active-page {
-      background: #1b6b8f;
-      color: white;
-      border-color: #1b6b8f;
-    }
-
-    /* responsive */
-    @media (max-width: 960px) {
-      .modern-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-title {
-        font-size: 2rem;
-        max-width: 100%;
-      }
-
-      .hero-desc {
-        max-width: 100%;
-      }
-
-      .posts-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-premium {
-        padding: 2rem;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .home-container {
-        padding: 1rem;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <div class="home-container">
-    <!-- HERO SECTION PREMIUM -->
-    <div class="hero-premium">
-      <div class="hero-badge">
-        <i class="fas fa-crown"></i> MODERN CMS BLOG
+        <div class="mt-6 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-[1.5rem] border border-white/60 bg-white/80 p-4 shadow-[0_18px_42px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-700/50 dark:bg-slate-900/70">
+            <div class="text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Fokus</div>
+            <div class="mt-2 text-lg font-semibold text-slate-950 dark:text-white">Ibadah kecil</div>
+          </div>
+          <div class="rounded-[1.5rem] border border-white/60 bg-white/80 p-4 shadow-[0_18px_42px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-700/50 dark:bg-slate-900/70">
+            <div class="text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Tone</div>
+            <div class="mt-2 text-lg font-semibold text-slate-950 dark:text-white">Calm & fresh</div>
+          </div>
+          <div class="rounded-[1.5rem] border border-white/60 bg-white/80 p-4 shadow-[0_18px_42px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-700/50 dark:bg-slate-900/70">
+            <div class="text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Tujuan</div>
+            <div class="mt-2 text-lg font-semibold text-slate-950 dark:text-white">Hati yang pulang</div>
+          </div>
+        </div>
       </div>
-      <h1 class="hero-title">Konten modern, dashboard admin, dan workflow editorial yang rapi.</h1>
-      <p class="hero-desc">Platform lengkap untuk menulis, mengelola artikel, dan tumbuh bersama audiens.</p>
-      <div class="tech-stack">
-        <span class="tech-badge">Node.js</span>
-        <span class="tech-badge">Express</span>
-        <span class="tech-badge">TypeScript</span>
-        <span class="tech-badge">MySQL + Prisma</span>
-        <span class="tech-badge">EJS + Tailwind</span>
-        <span class="tech-badge">JWT + Multer + Sharp + Zod</span>
-      </div>
-      <div class="hero-footnote">
-        <i class="fas fa-chalkboard-user"></i> Masuk ke dashboard untuk menulis, mengatur komentar, dan mengelola
-        artikel.
+
+      <div class="relative border-t border-[color:var(--wp-border)] bg-[linear-gradient(135deg,rgba(255,255,255,0.82),rgba(240,253,250,0.9))] p-6 sm:p-8 lg:border-l lg:border-t-0 lg:p-10 dark:bg-[linear-gradient(135deg,rgba(15,23,42,0.82),rgba(8,21,36,0.92))]">
+        <% if (featuredPost) { %>
+          <a href="/posts/<%= featuredPost.slug %>" class="blog-card block overflow-hidden h-full">
+            <div class="blog-card-media aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]">
+              <% if (featuredPost.featuredImage) { %>
+                <img src="<%= featuredPost.featuredImage %>" alt="<%= featuredPost.title %>" loading="eager" />
+              <% } else { %>
+                <div class="flex h-full w-full items-center justify-center bg-[linear-gradient(135deg,rgba(110,231,183,0.16),rgba(56,189,248,0.18))] text-5xl text-brand-700/70">
+                  <i class="fas fa-circle-half-stroke"></i>
+                </div>
+              <% } %>
+              <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,23,42,0.06),rgba(15,23,42,0.78))]"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+                <div class="flex flex-wrap items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-white/80">
+                  <span>Artikel unggulan</span>
+                  <span class="rounded-full border border-white/20 bg-white/12 px-2.5 py-1 backdrop-blur">Pilihan hari ini</span>
+                </div>
+                <h2 class="mt-3 text-2xl font-bold leading-tight tracking-tight sm:text-[2rem]">
+                  <%= featuredPost.title %>
+                </h2>
+                <p class="mt-3 text-sm leading-7 text-white/85">
+                  <%= featuredPost.subheadline || featuredPost.excerpt || (featuredPost.content ? featuredPost.content.replace(/<[^>]*>/g, '').slice(0, 150) : 'Ringkasan artikel unggulan akan tampil di sini.') %>
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs text-white/80">
+                  <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur"><i class="far fa-clock mr-1"></i><%= featuredPost.readingTime || '2' %> menit baca</span>
+                  <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur"><i class="fas fa-eye mr-1"></i><%= featuredPost.viewCount || 0 %> dilihat</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        <% } else { %>
+          <div class="blog-card flex h-full min-h-[28rem] items-center justify-center p-8 text-center">
+            <div>
+              <div class="text-5xl text-brand-500/60"><i class="fas fa-book-quran"></i></div>
+              <h2 class="mt-4 text-2xl font-semibold text-slate-950 dark:text-white">Belum ada artikel unggulan</h2>
+              <p class="mt-3 text-sm leading-7 text-slate-500 dark:text-slate-400">Tambahkan artikel pertama agar hero ini terasa hidup.</p>
+            </div>
+          </div>
+        <% } %>
       </div>
     </div>
+  </div>
 
-    <!-- MAIN GRID: POSTS + SIDEBAR -->
-    <div class="modern-grid">
-      <!-- MAIN CONTENT AREA -->
-      <div>
-        <div class="posts-grid">
-          <% if (typeof posts !=='undefined' && posts && posts.length) { %>
-            <% posts.forEach((post)=> { %>
-              <article class="post-card-modern">
-                <div class="card-image">
-                  <% if (post.featuredImage) { %>
-                    <img src="<%= post.featuredImage %>" alt="<%= post.title %>" loading="lazy" />
+  <div class="grid gap-6 xl:grid-cols-[minmax(0,1.38fr)_360px]">
+    <div class="space-y-6">
+      <section id="featured" class="blog-section-shell p-5 sm:p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="blog-kicker"><i class="fas fa-sparkles"></i> Bacaan terbaru</span>
+            <h2 class="mt-3 blog-section-title text-slate-950 dark:text-white">Artikel untuk menata hati dan memperbaiki rutinitas</h2>
+          </div>
+          <p class="max-w-xl text-sm leading-7 text-slate-500 dark:text-slate-400">
+            Disusun dengan ruang napas yang lega agar nyaman dibaca di mobile, tanpa rasa penuh dan berantakan.
+          </p>
+        </div>
+
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <% if (secondaryPosts.length) { %>
+            <% secondaryPosts.forEach((post) => { %>
+              <article class="blog-card h-full">
+                <a href="/posts/<%= post.slug %>" class="block">
+                  <div class="blog-card-media aspect-[16/10]">
+                    <% if (post.featuredImage) { %>
+                      <img src="<%= post.featuredImage %>" alt="<%= post.title %>" loading="lazy" />
                     <% } else { %>
-                      <div
-                        style="background: linear-gradient(135deg, #dce9f2, #eef2f8); height: 100%; display: flex; align-items: center; justify-content: center; color: #8aa3bc;">
-                        <i class="fas fa-image fa-2x"></i>
+                      <div class="flex h-full w-full items-center justify-center bg-[linear-gradient(135deg,rgba(110,231,183,0.14),rgba(56,189,248,0.18))] text-3xl text-brand-700/60">
+                        <i class="fas fa-mosque"></i>
                       </div>
-                      <% } %>
-                </div>
-                <div class="card-content">
-                  <span class="post-status"><i class="far fa-newspaper"></i>
-                    <%= post.status ? post.status.toUpperCase() : 'PUBLISHED' %>
-                  </span>
-                  <h2 class="post-title-card">
-                    <a href="/posts/<%= post.slug %>">
-                      <%= post.title %>
-                    </a>
-                  </h2>
-                  <p class="post-excerpt">
-                    <%= post.subheadline || post.excerpt || (post.content ? post.content.replace(/<[^>]*>/g,
-                      '').slice(0, 140) : 'Tidak ada ringkasan tersedia.') %>
+                    <% } %>
+                  </div>
+                </a>
+                <div class="blog-card-body">
+                  <div class="flex flex-wrap items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-brand-600">
+                    <span><i class="far fa-newspaper"></i> Reminder</span>
+                    <span class="rounded-full bg-brand-50 px-2.5 py-1 text-[0.62rem] dark:bg-brand-500/10">Calm read</span>
+                  </div>
+                  <h3 class="blog-card-title mt-3">
+                    <a href="/posts/<%= post.slug %>"><%= post.title %></a>
+                  </h3>
+                  <p class="blog-card-text">
+                    <%= post.subheadline || post.excerpt || (post.content ? post.content.replace(/<[^>]*>/g, '').slice(0, 120) : 'Tidak ada ringkasan tersedia.') %>
                   </p>
-                  <div class="post-meta">
-                    <span><i class="far fa-clock"></i>
-                      <%= post.readingTime || '2' %> min read
-                    </span>
-                    <span><i class="fas fa-eye"></i>
-                      <%= post.viewCount || 0 %> views
-                    </span>
+                  <div class="blog-card-meta">
+                    <span><i class="far fa-clock mr-1"></i><%= post.readingTime || '2' %> menit baca</span>
+                    <span><i class="fas fa-eye mr-1"></i><%= post.viewCount || 0 %> dilihat</span>
                   </div>
                 </div>
               </article>
-              <% }) %>
-                <% } else { %>
-                  <div
-                    style="grid-column: 1/-1; text-align: center; padding: 3rem; background: white; border-radius: 1.5rem;">
-                    <i class="fas fa-box-open fa-3x" style="color: #cbdde9;"></i>
-                    <p style="margin-top: 1rem; color: #5f7d9c;">Belum ada artikel. Silakan login ke dashboard untuk
-                      menulis konten pertama.</p>
-                  </div>
-                  <% } %>
-        </div>
-
-        <!-- PAGINATION (partial style modern) -->
-        <% if (typeof pagination !=='undefined' && pagination && pagination.totalPages> 1) { %>
-          <div class="pagination-modern">
-            <% if (pagination.hasPrev) { %>
-              <a href="?page=<%= pagination.prevPage %>"><i class="fas fa-chevron-left"></i> Sebelumnya</a>
-              <% } else { %>
-                <span class="disabled" style="opacity:0.4"><i class="fas fa-chevron-left"></i> Sebelumnya</span>
-                <% } %>
-
-                  <% let startPage=Math.max(1, pagination.currentPage - 2); let endPage=Math.min(pagination.totalPages,
-                    pagination.currentPage + 2); if (endPage - startPage < 4) { if (startPage> 1) startPage =
-                    Math.max(1, endPage - 4);
-                    if (endPage < pagination.totalPages) endPage=Math.min(pagination.totalPages, startPage + 4); } for
-                      (let p=startPage; p <=endPage; p++) { %>
-                      <% if (p===pagination.currentPage) { %>
-                        <span class="active-page">
-                          <%= p %>
-                        </span>
-                        <% } else { %>
-                          <a href="?page=<%= p %>">
-                            <%= p %>
-                          </a>
-                          <% } %>
-                            <% } %>
-
-                              <% if (pagination.hasNext) { %>
-                                <a href="?page=<%= pagination.nextPage %>">Selanjutnya <i
-                                    class="fas fa-chevron-right"></i></a>
-                                <% } else { %>
-                                  <span class="disabled" style="opacity:0.4">Selanjutnya <i
-                                      class="fas fa-chevron-right"></i></span>
-                                  <% } %>
-          </div>
+            <% }) %>
+          <% } else if (featuredPost) { %>
+            <div class="rounded-[1.75rem] border border-dashed border-[color:var(--wp-border)] bg-white/70 p-6 text-sm text-slate-500 dark:bg-slate-900/70 dark:text-slate-400 md:col-span-2">
+              Belum ada artikel tambahan untuk ditampilkan.
+            </div>
           <% } %>
-      </div>
+        </div>
+      </section>
 
-      <!-- SIDEBAR MODERN -->
-      <aside>
-        <!-- Categories widget -->
-        <div class="sidebar-card">
-          <div class="sidebar-title">
-            <i class="fas fa-folder-tree" style="color: #1b6b8f;"></i> Kategori
+      <section class="blog-section-shell p-5 sm:p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="blog-kicker"><i class="fas fa-fire"></i> Trending</span>
+            <h2 class="mt-3 blog-section-title text-slate-950 dark:text-white">Yang sedang banyak dibaca</h2>
           </div>
-          <div class="category-group">
-            <% if (typeof categories !=='undefined' && categories && categories.length) { %>
-              <% categories.forEach((category)=> { %>
-                <a href="/categories/<%= category.slug %>" class="pill-link"><i class="fas fa-tag"></i>
-                  <%= category.name %>
+          <p class="max-w-xl text-sm leading-7 text-slate-500 dark:text-slate-400">
+            Konten yang paling sering dibuka pembaca, ditata sebagai daftar cepat agar mudah dipindai.
+          </p>
+        </div>
+
+        <div class="mt-6 grid gap-4">
+          <% if (trendingPosts.length) { %>
+            <% trendingPosts.forEach((post, index) => { %>
+              <a href="/posts/<%= post.slug %>" class="group flex items-center gap-4 rounded-[1.5rem] border border-[color:var(--wp-border)] bg-white/80 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] dark:bg-slate-900/70">
+                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.2rem] bg-[linear-gradient(135deg,rgba(110,231,183,0.18),rgba(56,189,248,0.2))] text-lg font-bold text-brand-700">
+                  0<%= index + 1 %>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-brand-600">
+                    <span>Trending</span>
+                    <span><%= post.readingTime || '2' %> menit baca</span>
+                  </div>
+                  <div class="mt-2 truncate text-base font-semibold text-slate-950 transition-colors group-hover:text-brand-600 dark:text-white">
+                    <%= post.title %>
+                  </div>
+                  <div class="mt-1 line-clamp-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+                    <%= post.subheadline || post.excerpt || (post.content ? post.content.replace(/<[^>]*>/g, '').slice(0, 90) : '') %>
+                  </div>
+                </div>
+                <div class="hidden text-right text-xs text-slate-400 sm:block">
+                  <div class="font-semibold text-slate-950 dark:text-white"><%= post.viewCount || 0 %></div>
+                  dilihat
+                </div>
+              </a>
+            <% }) %>
+          <% } else { %>
+            <div class="rounded-[1.75rem] border border-dashed border-[color:var(--wp-border)] bg-white/70 p-6 text-sm text-slate-500 dark:bg-slate-900/70 dark:text-slate-400">
+              Belum ada artikel trending.
+            </div>
+          <% } %>
+        </div>
+      </section>
+
+      <section class="blog-section-shell p-5 sm:p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="blog-kicker"><i class="fas fa-book-open-reader"></i> Grid artikel</span>
+            <h2 class="mt-3 blog-section-title text-slate-950 dark:text-white">Bacaan lain untuk menemani hari</h2>
+          </div>
+          <p class="max-w-xl text-sm leading-7 text-slate-500 dark:text-slate-400">
+            Susunan grid tetap ringan, bersih, dan nyaman untuk scrolling mobile-first.
+          </p>
+        </div>
+
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <% const gridPosts = featuredPost ? postList.slice(0, 9) : postList.slice(0, 8); %>
+          <% if (gridPosts.length) { %>
+            <% gridPosts.forEach((post) => { %>
+              <article class="blog-card h-full">
+                <a href="/posts/<%= post.slug %>" class="block">
+                  <div class="blog-card-media aspect-[16/10]">
+                    <% if (post.featuredImage) { %>
+                      <img src="<%= post.featuredImage %>" alt="<%= post.title %>" loading="lazy" />
+                    <% } else { %>
+                      <div class="flex h-full w-full items-center justify-center bg-[linear-gradient(135deg,rgba(110,231,183,0.14),rgba(56,189,248,0.18))] text-3xl text-brand-700/60">
+                        <i class="fas fa-sun"></i>
+                      </div>
+                    <% } %>
+                  </div>
                 </a>
-                <% }) %>
-                  <% } else { %>
-                    <span class="pill-link" style="background:#f5f7fb;">Tidak ada kategori</span>
-                    <% } %>
+                <div class="blog-card-body">
+                  <div class="flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-brand-600">
+                    <i class="far fa-newspaper"></i>
+                    <span><%= post.status ? post.status.toUpperCase() : 'TERBIT' %></span>
+                  </div>
+                  <h3 class="blog-card-title mt-3">
+                    <a href="/posts/<%= post.slug %>"><%= post.title %></a>
+                  </h3>
+                  <p class="blog-card-text">
+                    <%= post.subheadline || post.excerpt || (post.content ? post.content.replace(/<[^>]*>/g, '').slice(0, 110) : 'Tidak ada ringkasan tersedia.') %>
+                  </p>
+                  <div class="blog-card-meta">
+                    <span><i class="far fa-clock mr-1"></i><%= post.readingTime || '2' %> menit baca</span>
+                    <span><i class="fas fa-eye mr-1"></i><%= post.viewCount || 0 %> dilihat</span>
+                  </div>
+                </div>
+              </article>
+            <% }) %>
+          <% } else { %>
+            <div class="sm:col-span-2 xl:col-span-3 rounded-[1.75rem] border border-dashed border-[color:var(--wp-border)] bg-white/70 p-8 text-sm text-slate-500 dark:bg-slate-900/70 dark:text-slate-400">
+              Belum ada artikel untuk ditampilkan.
+            </div>
+          <% } %>
+        </div>
+      </section>
+
+      <section class="blog-section-shell p-5 sm:p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="blog-kicker"><i class="fas fa-stars"></i> Catatan hati</span>
+            <h2 class="mt-3 blog-section-title text-slate-950 dark:text-white">Satu kutipan, satu napas, satu pengingat</h2>
           </div>
         </div>
 
-        <!-- Tags widget -->
-        <div class="sidebar-card">
-          <div class="sidebar-title">
-            <i class="fas fa-hashtag" style="color: #1b6b8f;"></i> Populer Tags
+        <div class="mt-6 grid gap-4 lg:grid-cols-[1fr_0.9fr]">
+          <div class="blog-quote-card p-6 sm:p-7">
+            <div class="flex items-start gap-4">
+              <span class="blog-quote-mark"><i class="fas fa-quote-left"></i></span>
+              <div>
+                <p class="font-serif text-2xl leading-[1.75] text-slate-950 dark:text-white">
+                  <%= dailyQuotes[0] %>
+                </p>
+                <p class="mt-4 text-sm leading-7 text-slate-500 dark:text-slate-400">
+                  Bacaan singkat untuk mengingatkan bahwa perubahan yang lembut sering lebih kuat daripada dorongan yang keras.
+                </p>
+              </div>
+            </div>
           </div>
-          <div class="tag-group">
-            <% if (typeof tags !=='undefined' && tags && tags.length) { %>
-              <% tags.forEach((tag)=> { %>
-                <a href="/tags/<%= tag.slug %>" class="pill-link">#<%= tag.name %></a>
-                <% }) %>
-                  <% } else { %>
-                    <span class="pill-link" style="background:#f5f7fb;">Belum ada tag</span>
-                    <% } %>
+
+          <div class="grid gap-3">
+            <% dailyQuotes.slice(1).forEach((quote) => { %>
+              <div class="rounded-[1.5rem] border border-[color:var(--wp-border)] bg-white/80 p-4 shadow-[0_18px_42px_rgba(15,23,42,0.06)] dark:bg-slate-900/70">
+                <div class="flex items-start gap-3">
+                  <div class="mt-1 h-2.5 w-2.5 rounded-full bg-gradient-to-br from-brand-500 to-brand-700"></div>
+                  <p class="text-sm leading-7 text-slate-600 dark:text-slate-300"><%= quote %></p>
+                </div>
+              </div>
+            <% }) %>
           </div>
         </div>
-
-      </aside>
+      </section>
     </div>
-  </div>
-</body>
 
-</html>
+    <aside class="space-y-6">
+      <section class="blog-newsletter-card p-5 sm:p-6">
+        <span class="blog-kicker"><i class="fas fa-envelope"></i> Tadzkirah mingguan</span>
+        <h2 class="mt-3 blog-section-title text-2xl text-slate-950 dark:text-white">Dapatkan reminder yang menenangkan</h2>
+        <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+          Ringkasan artikel, reminder ibadah, dan kata-kata kecil yang bisa dibaca sebelum memulai hari.
+        </p>
+        <div class="mt-5 space-y-3">
+          <input class="blog-input" type="email" placeholder="Email aktif Anda" aria-label="Email newsletter" />
+          <button type="button" class="wp-btn wp-btn-primary w-full rounded-full px-5 py-3">
+            <i class="fas fa-paper-plane"></i> Kirim pengingat
+          </button>
+        </div>
+        <p class="mt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">
+          Tanpa spam. Hanya pengingat yang singkat, lembut, dan bermanfaat.
+        </p>
+      </section>
+
+      <section class="blog-section-shell p-5 sm:p-6">
+        <span class="blog-kicker"><i class="fas fa-folder-tree"></i> Topik reminders</span>
+        <h2 class="mt-3 blog-section-title text-2xl text-slate-950 dark:text-white">Kategori yang paling sering dibaca</h2>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <% if (categoryList.length) { %>
+            <% categoryList.slice(0, 12).forEach((category) => { %>
+              <a href="/categories/<%= category.slug %>" class="blog-pill">
+                <i class="fas fa-hashtag text-[0.45rem] text-brand-600"></i>
+                <%= category.name %>
+              </a>
+            <% }) %>
+          <% } else { %>
+            <span class="blog-pill text-slate-400 dark:text-slate-500">Belum ada kategori</span>
+          <% } %>
+        </div>
+      </section>
+
+      <section class="blog-section-shell p-5 sm:p-6">
+        <span class="blog-kicker"><i class="fas fa-tags"></i> Tag penguat hati</span>
+        <h2 class="mt-3 blog-section-title text-2xl text-slate-950 dark:text-white">Tag yang sering dicari</h2>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <% if (tagList.length) { %>
+            <% tagList.slice(0, 12).forEach((tag) => { %>
+              <a href="/tags/<%= tag.slug %>" class="blog-pill">#<%= tag.name %></a>
+            <% }) %>
+          <% } else { %>
+            <span class="blog-pill text-slate-400 dark:text-slate-500">Belum ada tag</span>
+          <% } %>
+        </div>
+      </section>
+
+      <section class="blog-section-shell p-5 sm:p-6">
+        <span class="blog-kicker"><i class="fas fa-book-open"></i> Ruang renung</span>
+        <h2 class="mt-3 blog-section-title text-2xl text-slate-950 dark:text-white">Baca perlahan, lalu ambil hikmahnya</h2>
+        <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+          <li class="flex gap-3">
+            <i class="fas fa-check mt-1 text-brand-600"></i>
+            Dirancang untuk pembaca mobile-first yang ingin bacaan singkat, ringan, dan menenangkan.
+          </li>
+          <li class="flex gap-3">
+            <i class="fas fa-check mt-1 text-brand-600"></i>
+            Menguatkan self improvement islami, reminder ibadah, dan kesehatan hati.
+          </li>
+          <li class="flex gap-3">
+            <i class="fas fa-check mt-1 text-brand-600"></i>
+            Tampilan terang, premium, dan lembut agar nyaman dipandang berlama-lama.
+          </li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</section>

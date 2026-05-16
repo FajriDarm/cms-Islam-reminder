@@ -1,9 +1,9 @@
 <section class="space-y-6">
   <div class="wp-panel-strong overflow-hidden">
     <div class="p-6 sm:p-8">
-      <p class="text-xs font-semibold uppercase tracking-[0.4em] text-brand-600">Search</p>
-      <h1 class="mt-3 text-2xl font-semibold text-slate-950 sm:text-3xl">Hasil pencarian: <%= q || '-' %></h1>
-      <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400"><%= total %> artikel ditemukan</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.4em] text-brand-600">Cari Artikel</p>
+      <h1 class="mt-3 text-2xl font-semibold text-slate-950 sm:text-3xl">Hasil pencarian untuk: <%= q || '-' %></h1>
+      <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400"><%= total %> artikel yang bisa menjadi pengingat ditemukan</p>
     </div>
   </div>
 
@@ -28,15 +28,15 @@
             </h2>
             <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300"><%= post.subheadline || post.excerpt || '' %></p>
             <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-              <span><i class="far fa-clock mr-1"></i><%= post.readingTime || "2" %> min read</span>
-              <span><i class="fas fa-eye mr-1"></i><%= post.viewCount || 0 %> views</span>
+              <span><i class="far fa-clock mr-1"></i><%= post.readingTime || "2" %> menit baca</span>
+              <span><i class="fas fa-eye mr-1"></i><%= post.viewCount || 0 %> dilihat</span>
             </div>
           </div>
         </article>
       <% }) %>
     <% } else { %>
       <div class="sm:col-span-2 xl:col-span-3 rounded-3xl border border-dashed border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] p-8 text-sm text-slate-500 dark:text-slate-400">
-        Tidak ada artikel yang cocok dengan kata kunci ini.
+        Tidak ada artikel yang cocok dengan kata kunci ini. Coba kata lain yang lebih dekat dengan topik hati, ibadah, atau hijrah.
       </div>
     <% } %>
   </div>

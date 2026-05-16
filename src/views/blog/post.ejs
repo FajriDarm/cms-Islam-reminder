@@ -146,7 +146,7 @@
   <header class="wp-panel-strong">
     <div class="space-y-6 p-8 lg:p-10">
       <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.34em] text-brand-600">
-        <span>Artikel</span>
+        <span>Self Reminder</span>
         <% if (typeof isPreview !== "undefined" && isPreview) { %>
           <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[0.65rem] text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">Preview</span>
         <% } %>
@@ -169,14 +169,14 @@
             <% } %>
           </div>
           <div>
-            <div class="text-sm font-semibold text-slate-950 dark:text-white">By <%= authorName %></div>
+            <div class="text-sm font-semibold text-slate-950 dark:text-white">Oleh <%= authorName %></div>
             <div class="text-xs text-slate-500 dark:text-slate-400"><%= formattedDate %></div>
           </div>
         </div>
 
         <div class="flex flex-wrap gap-2 text-sm text-slate-500 dark:text-slate-400">
-          <span class="rounded-full border border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] px-3 py-2"><%= post.readingTime %> min read</span>
-          <span class="rounded-full border border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] px-3 py-2"><%= post.viewCount %> views</span>
+          <span class="rounded-full border border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] px-3 py-2"><%= post.readingTime %> menit baca</span>
+          <span class="rounded-full border border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] px-3 py-2"><%= post.viewCount %> dilihat</span>
         </div>
       </div>
     </div>
@@ -196,26 +196,26 @@
         <p class="text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">Informasi</p>
         <dl class="mt-4 space-y-4 text-sm">
           <div class="flex items-center justify-between gap-4">
-            <dt class="text-slate-500 dark:text-slate-400">Published</dt>
+            <dt class="text-slate-500 dark:text-slate-400">Terbit</dt>
             <dd class="font-medium text-slate-950 dark:text-white"><%= formattedDate %></dd>
           </div>
           <div class="flex items-center justify-between gap-4">
-            <dt class="text-slate-500 dark:text-slate-400">Reading time</dt>
+            <dt class="text-slate-500 dark:text-slate-400">Waktu baca</dt>
             <dd class="font-medium text-slate-950 dark:text-white"><%= post.readingTime %> min</dd>
           </div>
           <div class="flex items-center justify-between gap-4">
-            <dt class="text-slate-500 dark:text-slate-400">Views</dt>
+            <dt class="text-slate-500 dark:text-slate-400">Dilihat</dt>
             <dd class="font-medium text-slate-950 dark:text-white"><%= post.viewCount %></dd>
           </div>
         </dl>
       </div>
 
       <div class="wp-panel p-6">
-        <p class="text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">Quick Jump</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">Lompatan Cepat</p>
         <div class="mt-4 space-y-2">
-          <a href="#comments" class="block rounded-2xl border border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] px-4 py-3 text-sm font-medium text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:text-slate-200">Lompat ke komentar</a>
+          <a href="#comments" class="block rounded-2xl border border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] px-4 py-3 text-sm font-medium text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:text-slate-200">Lompat ke adab komentar</a>
           <% if (safeFaqItems.length) { %>
-            <a href="#faq" class="block rounded-2xl border border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] px-4 py-3 text-sm font-medium text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:text-slate-200">Lompat ke FAQ</a>
+            <a href="#faq" class="block rounded-2xl border border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] px-4 py-3 text-sm font-medium text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:text-slate-200">Lompat ke tanya jawab</a>
           <% } %>
         </div>
       </div>
@@ -251,10 +251,10 @@
         <section id="faq" class="wp-panel p-8">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">Pertanyaan umum</p>
-              <h2 class="mt-2 text-2xl font-semibold">Pertanyaan yang sering ditanyakan</h2>
+              <p class="text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">Tanya jawab</p>
+              <h2 class="mt-2 text-2xl font-semibold">Pertanyaan yang sering muncul</h2>
             </div>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Accordion responsif agar pembaca cepat menemukan jawaban.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Jawaban ringkas agar pembaca cepat menangkap inti.</p>
           </div>
 
           <div class="mt-6 space-y-3">
@@ -274,21 +274,21 @@
       <section class="wp-panel p-8">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">Artikel terkait</p>
-            <h2 class="mt-2 text-2xl font-semibold">Baca lanjutan</h2>
+            <p class="text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">Lanjutan bacaan</p>
+            <h2 class="mt-2 text-2xl font-semibold">Bacaan yang masih seirama</h2>
           </div>
-          <p class="text-sm text-slate-500 dark:text-slate-400">Rekomendasi artikel yang masih relevan.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Rekomendasi artikel yang masih dekat dengan tema hati dan hijrah.</p>
         </div>
 
         <div class="mt-6 grid gap-4 md:grid-cols-2">
           <% if (related.length) { %>
             <% related.forEach((item) => { %>
               <a href="/posts/<%= item.slug %>" class="group rounded-2xl border border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-                <div class="text-xs font-semibold uppercase tracking-[0.28em] text-brand-600">Artikel terkait</div>
+                <div class="text-xs font-semibold uppercase tracking-[0.28em] text-brand-600">Bacaan serupa</div>
                 <div class="mt-3 text-lg font-semibold leading-snug text-slate-950 transition-colors group-hover:text-brand-600 dark:text-white"><%= item.title %></div>
                 <div class="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                  <span><%= item.readingTime %> min read</span>
-                  <span><%= item.viewCount %> views</span>
+                  <span><%= item.readingTime %> menit baca</span>
+                  <span><%= item.viewCount %> dilihat</span>
                 </div>
               </a>
             <% }) %>
@@ -307,14 +307,14 @@
       <section id="comments" class="wp-panel p-8 scroll-mt-28">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">Komentar</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">Adab diskusi</p>
             <h2 class="mt-2 text-2xl font-semibold">Komentar pembaca</h2>
           </div>
-          <p class="text-sm text-slate-500 dark:text-slate-400">Komentar dimoderasi untuk mengurangi spam.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Komentar dimoderasi agar ruang diskusi tetap bersih dan beradab.</p>
         </div>
 
         <div class="mt-6 rounded-2xl border border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] p-5">
-          <h3 class="text-lg font-semibold">Tinggalkan komentar</h3>
+          <h3 class="text-lg font-semibold">Tinggalkan jejak kebaikan</h3>
           <% if (commentStatus === "submitted") { %>
             <div class="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-100">
               Komentar Anda sudah diterima dan akan tampil setelah disetujui moderator.
@@ -323,7 +323,7 @@
           <% if (replyTarget) { %>
             <div class="mt-3 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-900 dark:border-brand-500/20 dark:bg-brand-500/10 dark:text-brand-100">
               Membalas <span class="font-semibold"><%= replyTarget.name %></span>
-              <div class="mt-1 text-xs text-brand-700 dark:text-brand-100/80">Komentar ini akan tersimpan sebagai balasan.</div>
+              <div class="mt-1 text-xs text-brand-700 dark:text-brand-100/80">Balasan ini akan disimpan sebagai tanggapan yang sopan.</div>
             </div>
           <% } %>
 
@@ -350,9 +350,9 @@
             </div>
 
             <div class="flex flex-wrap gap-2">
-              <button class="wp-btn wp-btn-primary" type="submit">Kirim komentar</button>
+              <button class="wp-btn wp-btn-primary" type="submit">Kirim tanggapan</button>
               <% if (replyTarget) { %>
-                <a class="wp-btn wp-btn-secondary" href="/posts/<%= post.slug %>#comments">Batal balas</a>
+                <a class="wp-btn wp-btn-secondary" href="/posts/<%= post.slug %>#comments">Batal membalas</a>
               <% } %>
             </div>
           </form>
@@ -361,7 +361,7 @@
         <div class="mt-6 space-y-4">
           <% if (!commentTree.length) { %>
             <div class="rounded-2xl border border-dashed border-[color:var(--wp-border)] bg-[color:var(--wp-surface-2)] p-6 text-sm text-slate-500 dark:text-slate-400">
-              Belum ada komentar yang disetujui.
+              Belum ada komentar yang disetujui. Jadilah yang pertama memberi manfaat.
             </div>
           <% } %>
 
@@ -379,7 +379,7 @@
                       minute: "2-digit"
                     }) %></div>
                   </div>
-                  <a href="/posts/<%= post.slug %>?replyTo=<%= comment.id %>#comments" class="wp-btn wp-btn-pill px-3 py-2 text-xs">Reply</a>
+                  <a href="/posts/<%= post.slug %>?replyTo=<%= comment.id %>#comments" class="wp-btn wp-btn-pill px-3 py-2 text-xs">Balas</a>
                 </div>
                 <div class="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300"><%= comment.content %></div>
               </article>
@@ -403,12 +403,12 @@
 
     <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
       <div class="wp-panel p-6" data-article-share data-share-url="<%= shareUrl %>" data-share-title="<%= shareTitle %>" data-share-text="<%= shareText %>">
-        <p class="text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">Bagikan artikel</p>
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Kirim artikel ke platform mana pun. Preview share tetap membawa thumbnail dari metadata halaman.</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">Sebarkan reminder</p>
+        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Bagikan tulisan ini agar menjadi pengingat yang baik di ruang lain.</p>
 
         <div class="mt-4 flex flex-wrap gap-2">
-          <button type="button" class="wp-btn wp-btn-primary flex-1" data-share-native>Bagikan via perangkat</button>
-          <button type="button" class="wp-btn wp-btn-secondary flex-1" data-share-copy>Salin tautan</button>
+          <button type="button" class="wp-btn wp-btn-primary flex-1" data-share-native>Bagikan</button>
+          <button type="button" class="wp-btn wp-btn-secondary flex-1" data-share-copy>Salin link</button>
         </div>
       </div>
 
